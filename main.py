@@ -24,6 +24,7 @@ TITLE="pac-man"
 
 import random , math
 from pathlib import Path
+from pgzero import loaders
 
 SPEED = 2
 GHOST_SPEED = 1
@@ -88,7 +89,7 @@ def load_level(number):
     global world
     
     world = []
-    file = Path(__file__).resolve().parent / "levels" / f"level-{number}.txt"
+    file = Path(loaders.root) / "levels" / f"level-{number}.txt"
     pacman.food_left = 0
     pacman.power_up = 0
     

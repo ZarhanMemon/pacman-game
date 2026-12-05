@@ -2,9 +2,13 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = $PSScriptRoot
 $python = Join-Path $projectRoot ".venv\Scripts\python.exe"
+$pgzeroData = Join-Path $projectRoot ".venv\Lib\site-packages\pgzero\data"
 
 if (-not (Test-Path $python)) {
     throw "Create the project virtual environment and install requirements-build.txt first."
+}
+if (-not (Test-Path (Join-Path $pgzeroData "icon.png"))) {
+    throw "Pygame Zero runtime data was not found. Install the project requirements first."
 }
 
 Push-Location $projectRoot
@@ -18,6 +22,7 @@ try {
         --add-data "main.py;." `
         --add-data "images;images" `
         --add-data "levels;levels" `
+        --add-data "$pgzeroData;pgzero\data" `
         "run_game.py"
 
     if ($LASTEXITCODE -ne 0) {
@@ -46,6 +51,7 @@ try {
             "Pacman.exe",
             "README.md",
             "_internal/main.py",
+            "_internal/pgzero/data/icon.png",
             "_internal/images/pacman_r.png",
             "_internal/levels/level-1.txt"
         )) {
