@@ -23,6 +23,7 @@ TITLE="pac-man"
 
 
 import random , math
+from pathlib import Path
 
 SPEED = 2
 GHOST_SPEED = 1
@@ -70,9 +71,9 @@ char_to_image = {
 def load_level(number):
     """Load a numbered level and replace the current world grid.
 
-    The level is read from ``levels\\level-<number>.txt``.  Each character is
-    stored as one grid entry.  Dot tiles are counted and saved as
-    ``pacman.food_left``; newline characters are removed.
+    The level is read from the ``levels`` folder beside this module. Each
+    character is stored as one grid entry. Dot tiles are counted and saved as
+    ``pacman.food_left``; line endings are removed.
 
     Args:
         number (int): Level number used to create ``level-<number>.txt``.
@@ -87,20 +88,14 @@ def load_level(number):
     global world
     
     world = []
-    file = f"levels\\level-{number}.txt"
+    file = Path(__file__).resolve().parent / "levels" / f"level-{number}.txt"
     pacman.food_left = 0
     pacman.power_up = 0
     
-    with open(file , "r") as f:
+    with file.open("r", encoding="utf-8") as f:
         for line in f:
-            row = []
-            for block in line:
-                
-                if block == ".": pacman.food_left += 1
-                    
-                row.append(block)
-                if row and row[-1] == '\n':
-                    row.pop()
+            row = list(line.rstrip("\r\n"))
+            pacman.food_left += row.count(".")
             world.append(row)
 
 
